@@ -1,0 +1,22 @@
+# Docker Compose production configuration for E2B × LangChain(Gemini) Demo
+# Use with: docker compose -f docker-compose.yml -f docker-compose.prod.yml up
+
+services:
+  backend:
+    environment:
+      - ENVIRONMENT=production
+    # Remove development volumes and command
+    volumes: !reset []
+    command: ["fastapi", "run", "main.py", "--host", "0.0.0.0", "--port", "8000"]
+
+  frontend:
+    build:
+      # Use production stage (full Nginx build)
+      target: ""
+      args:
+        - VITE_API_URL=http://backend:8000
+    # Remove development volumes and command
+    volumes: !reset []
+    command: !reset []
+    environment:
+      - NODE_ENV=production
